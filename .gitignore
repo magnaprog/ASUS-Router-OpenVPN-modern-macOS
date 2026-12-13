@@ -1,0 +1,16 @@
+# Keep local VPN credentials and exported profiles out of commits.
+/asus-openvpn-ca/
+pki/
+*.ovpn
+*.tblk/
+*.key
+*.p12
+*.pfx
+*.pem
+*.crt
+*.req
+*.csr
+*.ovpn.*
+*.tblk.zip
+*.cfg
+*.conf
