@@ -13,7 +13,7 @@ The router supplies routes in both examples. Leave **Route all IPv4 traffic thro
 
 ## Before you start
 
-- Use a supported router with current security updates and OpenVPN **server** support. The screenshots below show an RT-AC68U running Asuswrt-Merlin 386.1. ASUS lists the [RT-AC68U as end of life](https://www.asus.com/event/network/EOL-product/). Use the images to locate controls only. For a new internet-facing deployment, choose supported hardware and firmware.
+- Use a supported router with current security updates and OpenVPN **server** support. The router examples below use the RT-AC68U interface from Asuswrt-Merlin 386.1. ASUS lists the [RT-AC68U as end of life](https://www.asus.com/event/network/EOL-product/). Use the images to locate controls only. For a new internet-facing deployment, choose supported hardware and firmware.
 - Check internet reachability. The simplest setup has a public WAN IPv4 address. With another router in front, forward only the configured VPN protocol and port to the ASUS WAN address on that upstream router. With ISP carrier-grade NAT, ask about a public address. Dynamic DNS (DDNS) tracks a changing address but cannot open an inbound path through carrier-grade NAT.
 - Keep the VPN subnet, home LAN and remote LAN distinct. Example networks are `10.8.0.0/24` for the VPN and `192.168.1.0/24` for home. A hotel using the same subnet as home can make a home device unreachable. Try a phone hotspot before renumbering anything.
 - When traveling, keep a working profile and an independent recovery path. Applying router settings can interrupt everyone on the server. If the VPN is your only way in, defer changes that could lock you out. Use private LAN addresses through the VPN for administration and remote desktop. Avoid opening management ports to the internet. Test an alternative before removing any existing recovery path.
@@ -30,13 +30,15 @@ The router supplies routes in both examples. Leave **Route all IPv4 traffic thro
 Use the router’s standard export when it supplies the credentials required by the selected mode. For your own CA or separate device certificates, follow [Custom certificates with EasyRSA](EASYRSA.md) before importing. Generating a new CA invalidates trust in the old setup if you install it in place of the old CA.
 
 <details>
-<summary>Legacy Merlin controls (reference only)</summary>
+<summary>Merlin 386.1 screenshots · Full IPv4 tunnel and LAN access</summary>
 
-The General image shows **LAN only**. Choose **Both** for home internet and LAN access. The Advanced image shows an old custom DNS block and disabled control-channel protection. Follow the text above for a fresh setup.
+**General** — This edited example shows **Both**. For a split tunnel, choose **LAN only** instead. Merlin displays the administrator account automatically. Use the **+** button to add a dedicated VPN user.
 
-![Merlin General showing LAN only, Internet only and Both](screenshots/ASUS%20Router%20General%20Settings.png)
+![Merlin General with Both selected for home internet and LAN access](screenshots/ASUS%20Router%20General%20Settings.png)
 
-![Merlin Advanced showing certificate editor, DNS and custom configuration](screenshots/ASUS%20Router%20Advanced%20Settings.png)
+**Advanced** — In this edited example, **Advertise DNS to clients** is on and **Custom Configuration** is empty. Merlin calls `tls-crypt` **Encrypt channel**. Changing this setting requires matching client profiles. Keep a working pair while traveling. See the [386.1 interface](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/blob/386.1/release/src/router/www/Advanced_VPN_OpenVPN.asp) and [server configuration](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/blob/386.1/release/src/router/libovpn/openvpn_setup.c).
+
+![Merlin Advanced with Encrypt channel selected, DNS advertised, compression disabled and custom settings empty](screenshots/ASUS%20Router%20Advanced%20Settings.png)
 
 </details>
 
@@ -51,9 +53,11 @@ The General image shows **LAN only**. Choose **Both** for home internet and LAN 
 **If the tunnel drops**, “Do nothing” can let traffic resume over local Wi-Fi. If you need traffic to stop instead, review the unexpected-disconnect action and test recovery locally before relying on it while traveling. The public IP check only reports a change. In split mode you can disable that check for the profile once you have verified LAN access.
 
 <details>
-<summary>Example Tunnelblick settings (older release)</summary>
+<summary>Tunnelblick screenshot · Router-managed routing</summary>
 
-![Tunnelblick settings with Set nameserver enabled and the IPv4 override unchecked](screenshots/Tunnelblick%20Settings.png)
+This edited example uses Tunnelblick 10.0.3. The router supplies the routes, so the IPv4 override is off. The optional public IP check is shown off after repeated successful checks. You can enable it during initial testing.
+
+![Tunnelblick with Set nameserver, monitoring and IPv6 suppression enabled, and the IPv4 override and public IP check unchecked](screenshots/Tunnelblick%20Settings.png)
 
 </details>
 
